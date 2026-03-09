@@ -3356,7 +3356,7 @@ impl<'a> TransactionBuilder<'a> {
             self.program_data(),
             drift_idl::accounts::UpdateUserPerpPositionCustomMarginRatio {
                 user: self.sub_account,
-                authority: self.owner(),
+                authority: self.authority,
             },
             std::iter::empty(),
             std::iter::empty(),
