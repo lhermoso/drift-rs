@@ -3071,7 +3071,13 @@ impl<'a> TransactionBuilder<'a> {
             accounts,
             data: InstructionData::data(&drift_idl::instructions::InitializeUser {
                 sub_account_id,
-                name: name.as_bytes()[..32].try_into().unwrap(),
+                name: {
+                    let mut padded = [0u8; 32];
+                    let src = name.as_bytes();
+                    let len = src.len().min(32);
+                    padded[..len].copy_from_slice(&src[..len]);
+                    padded
+                },
             }),
         };
 
